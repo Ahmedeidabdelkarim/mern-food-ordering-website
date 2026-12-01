@@ -27,13 +27,13 @@ function LoginContent() {
         redirect: false,
       });
 
-      if (result?.error) {
+      if (!result?.ok) {
         setLoginError("Invalid email or password");
         setLoginInProgress(false);
         return;
       }
 
-      window.location.href = "/";
+      window.location.href = "/auth/redirect";
     } catch (error) {
       console.error("Login error:", error);
       setLoginError("Something went wrong. Please try again.");
@@ -45,7 +45,7 @@ function LoginContent() {
     setLoginInProgress(true);
 
     await signIn("google", {
-      callbackUrl: "/",
+      callbackUrl: "/auth/redirect",
       redirect: true,
     });
   }

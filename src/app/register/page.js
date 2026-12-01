@@ -63,9 +63,10 @@ function RegisterPage() {
           </div>
           <button 
             onClick={() => signIn('google', {
-              callbackUrl: '/',
+              callbackUrl: '/auth/redirect',
               redirect: true
-            })} 
+            })}
+            type="button"
             className='flex gap-4 justify-center'>
             <Image 
               src={'/google.png'} 
